@@ -70,7 +70,7 @@ public class ExpensePanel extends javax.swing.JPanel {
                     break;
 
                 case 3:
-                    selectedExpense.setJumlah(((Number) cellValue).doubleValue());
+                    selectedExpense.setJumlah(RupiahFormatter.parseRupiah((String) cellValue));
                     break;
             
                 default:

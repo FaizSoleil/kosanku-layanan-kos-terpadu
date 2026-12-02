@@ -18,6 +18,12 @@ public class RupiahFormatter {
         return formatter.format(amount);
     }
 
+    public static double parseRupiah(String formatted) {
+        String cleaned = formatted.replace("Rp", "").trim();
+        cleaned = cleaned.replace(".", "").replace(",", ".");
+        return Double.parseDouble(cleaned);
+    }
+
 //    public static void main(String[] args) {
 //        System.out.println(formatRupiah(1000000)); // Output: Rp1.000.000,00
 //    }

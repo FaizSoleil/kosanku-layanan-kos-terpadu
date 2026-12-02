@@ -76,7 +76,7 @@ public class TagihanPanel extends javax.swing.JPanel implements Refreshable {
         selectedBill.setId((Integer) model.getValueAt(modelRow, 0));
         selectedBill.setContractId((Integer) model.getValueAt(modelRow, 1));
         selectedBill.setBulanTagihan((Date) model.getValueAt(modelRow, 2));
-        selectedBill.setTotalTagihan((Double) model.getValueAt(modelRow, 3));
+        selectedBill.setTotalTagihan(RupiahFormatter.parseRupiah((String) model.getValueAt(modelRow, 3)));
         selectedBill.setStatus((BillStatus) model.getValueAt(modelRow, 4));
         return selectedBill;
     }

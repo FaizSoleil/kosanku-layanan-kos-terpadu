@@ -45,11 +45,13 @@ public class PembayaranPanel extends javax.swing.JPanel implements Refreshable {
             }
         });
         renderTable();
+        setFieldSumPembayaran();
     }
 
     @Override
     public void refresh() {
         renderTable();
+        setFieldSumPembayaran();
     }
     
 
@@ -64,7 +66,7 @@ public class PembayaranPanel extends javax.swing.JPanel implements Refreshable {
         selectedPayment.setId((Integer) model.getValueAt(modelRow, 0));
         selectedPayment.setBillId((Integer) model.getValueAt(modelRow, 1));
         selectedPayment.setPaymentDate((Date) model.getValueAt(modelRow, 2));
-        selectedPayment.setJumlah((Double) model.getValueAt(modelRow, 3));
+        selectedPayment.setJumlah(RupiahFormatter.parseRupiah((String) model.getValueAt(modelRow, 3)));
         return selectedPayment;
     }
 
@@ -83,6 +85,8 @@ public class PembayaranPanel extends javax.swing.JPanel implements Refreshable {
         btnEdit = new javax.swing.JButton();
         btnHapus = new javax.swing.JButton();
         labelTitle = new javax.swing.JLabel();
+        fieldSumPembayaran = new javax.swing.JTextField();
+        labelSumPembayaran = new javax.swing.JLabel();
 
         setBackground(new java.awt.Color(153, 153, 153));
         setPreferredSize(new java.awt.Dimension(540, 380));
@@ -114,6 +118,12 @@ public class PembayaranPanel extends javax.swing.JPanel implements Refreshable {
         labelTitle.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
         labelTitle.setText("PEMBAYARAN");
 
+        fieldSumPembayaran.setEditable(false);
+        fieldSumPembayaran.setText("jTextField1");
+
+        labelSumPembayaran.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        labelSumPembayaran.setText("Total Pembayaran:");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
@@ -123,11 +133,16 @@ public class PembayaranPanel extends javax.swing.JPanel implements Refreshable {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jScrollPane1)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(btnTambah, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(btnTambah, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(labelSumPembayaran))
                         .addGap(18, 18, 18)
-                        .addComponent(btnEdit, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(208, 208, 208)
-                        .addComponent(btnHapus)))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(btnEdit, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(208, 208, 208)
+                                .addComponent(btnHapus))
+                            .addComponent(fieldSumPembayaran, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addGap(31, 31, 31))
             .addGroup(layout.createSequentialGroup()
                 .addGap(190, 190, 190)
@@ -140,8 +155,12 @@ public class PembayaranPanel extends javax.swing.JPanel implements Refreshable {
                 .addGap(27, 27, 27)
                 .addComponent(labelTitle)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 253, Short.MAX_VALUE)
-                .addGap(18, 18, 18)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 210, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(fieldSumPembayaran, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(labelSumPembayaran))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 19, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnTambah)
                     .addComponent(btnEdit)
@@ -162,7 +181,7 @@ public class PembayaranPanel extends javax.swing.JPanel implements Refreshable {
                 String newPaymentDate = dialog.getSavedPaymentDate();
                 String newJumlah = dialog.getSavedJumlah();
                 paymentController.create(newBillId, newPaymentDate, newJumlah);
-                renderTable();
+                refresh();
             } catch (Exception e) {
                 JOptionPane.showMessageDialog(this, e.getMessage());
             }
@@ -213,6 +232,22 @@ public class PembayaranPanel extends javax.swing.JPanel implements Refreshable {
         }
     }//GEN-LAST:event_btnHapusActionPerformed
 
+    private void setFieldSumPembayaran() {
+        try {
+            List<Payment> payments = paymentDAO.findAll();
+
+            double sumPayment = 0.0d;
+            for (var payment : payments) {
+                sumPayment += payment.getJumlah();
+            }
+            fieldSumPembayaran.setText(RupiahFormatter.formatRupiah(sumPayment));
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(
+                this, e.getMessage(), "Terjadi kesalahan!", JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }
+
     private void renderTable() {
         try {
             List<Payment> payments = paymentDAO.findAll();
@@ -238,7 +273,9 @@ public class PembayaranPanel extends javax.swing.JPanel implements Refreshable {
     private javax.swing.JButton btnEdit;
     private javax.swing.JButton btnHapus;
     private javax.swing.JButton btnTambah;
+    private javax.swing.JTextField fieldSumPembayaran;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel labelSumPembayaran;
     private javax.swing.JLabel labelTitle;
     private javax.swing.JTable tablePayments;
     // End of variables declaration//GEN-END:variables

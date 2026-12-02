@@ -73,7 +73,7 @@ public class RoomPanel extends javax.swing.JPanel implements Refreshable {
                     break;
 
                 case 2:
-                    selectedRoom.setPrice((double) cellValue);
+                    selectedRoom.setPrice(RupiahFormatter.parseRupiah((String) cellValue));
                     break;
 
                 case 3:
