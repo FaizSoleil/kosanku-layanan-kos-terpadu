@@ -18,6 +18,7 @@ import kosanku.model.RoomStatus;
 import kosanku.service.RoomService;
 import kosanku.ui.dialog.RoomFormDialog;
 import kosanku.ui.dialog.RoomFormDialog.RoomDialogMode;
+import kosanku.util.RupiahFormatter;
 
 /**
  *
@@ -239,7 +240,7 @@ public class RoomPanel extends javax.swing.JPanel implements Refreshable {
                 tableModel.addRow(new Object[]{
                     room.getId(),
                     room.getRoomNumber(),
-                    room.getPrice(),
+                    RupiahFormatter.formatRupiah(room.getPrice()),
                     room.getStatus()
                 });
            }

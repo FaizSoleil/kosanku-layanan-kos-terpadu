@@ -17,6 +17,7 @@ import kosanku.model.Expense;
 import kosanku.service.ExpenseService;
 import kosanku.ui.dialog.ExpenseFormDialog;
 import kosanku.ui.dialog.ExpenseFormDialog.ExpenseDialogMode;
+import kosanku.util.RupiahFormatter;
 
 /**
  *
@@ -238,7 +239,7 @@ public class ExpensePanel extends javax.swing.JPanel {
                     expense.getId(),
                     expense.getExpenseDate(),
                     expense.getDeskripsi(),
-                    expense.getJumlah()
+                    RupiahFormatter.formatRupiah(expense.getJumlah())
                 });
            }
        } catch (Exception e) {

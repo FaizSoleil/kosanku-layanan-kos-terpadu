@@ -7,7 +7,6 @@ import javax.swing.JOptionPane;
 import javax.swing.ListSelectionModel;
 import javax.swing.SwingUtilities;
 import javax.swing.table.DefaultTableModel;
-import javax.xml.crypto.dsig.Reference;
 
 import kosanku.controller.ContractController;
 import kosanku.dao.ContractDAO;
@@ -16,6 +15,7 @@ import kosanku.model.ContractStatus;
 import kosanku.service.ContractService;
 import kosanku.ui.dialog.KontrakFormDialog;
 import kosanku.ui.dialog.KontrakFormDialog.KontrakDialogMode;
+import kosanku.util.RupiahFormatter;
 
 public class KontrakPanel extends javax.swing.JPanel implements Refreshable {
 
@@ -281,7 +281,7 @@ public class KontrakPanel extends javax.swing.JPanel implements Refreshable {
                 model.addRow(new Object[]{
                     c.getId(), c.getTenantId(), c.getRoomId(),
                     c.getTanggalMasuk(), c.getTanggalKeluar(),
-                    c.getDeposit(), c.getTanggalJatuhTempo(), c.getStatus()
+                    RupiahFormatter.formatRupiah(c.getDeposit()), c.getTanggalJatuhTempo(), c.getStatus()
                 });
             }
         } catch (Exception e) {

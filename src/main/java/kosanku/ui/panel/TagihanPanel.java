@@ -19,6 +19,7 @@ import kosanku.model.BillStatus;
 import kosanku.service.BillService;
 import kosanku.ui.dialog.BillFormDialog;
 import kosanku.ui.dialog.BillFormDialog.BillDialogMode;
+import kosanku.util.RupiahFormatter;
 
 /**
  *
@@ -248,7 +249,7 @@ public class TagihanPanel extends javax.swing.JPanel implements Refreshable {
                     bill.getId(),
                     bill.getContractId(),
                     bill.getBulanTagihan(),
-                    bill.getTotalTagihan(),
+                    RupiahFormatter.formatRupiah(bill.getTotalTagihan()),
                     bill.getStatus()
                 });
             }

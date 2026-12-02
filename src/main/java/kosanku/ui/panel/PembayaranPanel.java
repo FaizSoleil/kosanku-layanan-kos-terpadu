@@ -16,6 +16,7 @@ import kosanku.model.Payment;
 import kosanku.service.PaymentService;
 import kosanku.ui.dialog.PaymentFormDialog;
 import kosanku.ui.dialog.PaymentFormDialog.PaymentDialogMode;
+import kosanku.util.RupiahFormatter;
 
 /**
  *
@@ -222,7 +223,7 @@ public class PembayaranPanel extends javax.swing.JPanel implements Refreshable {
                     payment.getId(),
                     payment.getBillId(),
                     payment.getPaymentDate(),
-                    payment.getJumlah()
+                    RupiahFormatter.formatRupiah(payment.getJumlah())
                 });
             }
         } catch (Exception e) {
