@@ -40,7 +40,7 @@ public class RoomPanel extends javax.swing.JPanel implements Refreshable {
     public RoomPanel(RoomController roomController) {
         initComponents();
         tableRooms.setModel(new DefaultTableModel(
-            new Object[]{"ID", "Nomor Kamar", "Harga", "Status"}, 0) {
+            new Object[]{"ID", "Nomor Kamar", "Harga per Bulan", "Status"}, 0) {
             @Override
             public boolean isCellEditable(int row, int col) {
                 return false;   // no cell is ever editable
